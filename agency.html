@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FORMA — Agencia de Diseño & Estrategia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0f0f0f;
+      --paper: #f5f3ef;
+      --warm: #c8b89a;
+      --accent: #8b6f47;
+      --muted: #9a9590;
+      --line: rgba(15,15,15,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      position: fixed;
+      width: 8px; height: 8px;
+      background: var(--ink);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease-out, width 0.4s, height 0.4s, border-color 0.3s, opacity 0.3s;
+    }
+    body:has(a:hover) .cursor-ring,
+    body:has(button:hover) .cursor-ring {
+      width: 56px; height: 56px;
+      border-color: var(--accent);
+      opacity: 0.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 28px 60px;
+      mix-blend-mode: multiply;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+      opacity: 0.6;
+      transition: opacity 0.3s;
+    }
+    .nav-links a:hover { opacity: 1; }
+    .nav-cta {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px;
+      transition: opacity 0.3s;
+    }
+    .nav-cta:hover { opacity: 0.6; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 60px 80px;
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 1s 0.3s forwards;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(64px, 7vw, 110px);
+      font-weight: 300;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp 1s 0.5s forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-desc {
+      max-width: 340px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--muted);
+      opacity: 0;
+      animation: fadeUp 1s 0.7s forwards;
+    }
+    .hero-right {
+      position: relative;
+      border-left: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .hero-visual {
+      width: 100%; height: 100%;
+      background: linear-gradient(160deg, #e8e0d5 0%, #d4c9b8 50%, #c4b49e 100%);
+      position: relative;
+    }
+    .hero-visual::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='0.8' fill='%238b6f47' opacity='0.3'/%3E%3C/svg%3E");
+    }
+    .hero-visual-text {
+      position: absolute;
+      bottom: 80px; left: 60px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 200px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.12);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      user-select: none;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 80px; left: 60px;
+      display: flex; align-items: center; gap: 16px;
+      opacity: 0;
+      animation: fadeUp 1s 1.1s forwards;
+    }
+    .hero-scroll span {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .scroll-line {
+      width: 48px; height: 1px;
+      background: var(--muted);
+      position: relative;
+      overflow: hidden;
+    }
+    .scroll-line::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: var(--ink);
+      animation: scanLine 2s 1.5s infinite;
+    }
+    .hero-stats {
+      position: absolute;
+      bottom: 80px; right: 60px;
+      text-align: right;
+      opacity: 0;
+      animation: fadeUp 1s 0.9s forwards;
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 52px;
+      font-weight: 300;
+      line-height: 1;
+      color: white;
+    }
+    .stat-label {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-top: 4px;
+    }
+
+    /* MARQUEE */
+    .marquee-wrap {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      padding: 18px 0;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 60px;
+      animation: marquee 24s linear infinite;
+      width: max-content;
+    }
+    .marquee-item {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--muted);
+      white-space: nowrap;
+      display: flex; align-items: center; gap: 60px;
+    }
+    .marquee-dot { width: 5px; height: 5px; background: var(--warm); border-radius: 50%; }
+
+    /* SERVICES */
+    .services {
+      padding: 140px 60px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+    }
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-top: 6px;
+    }
+    .services-grid { display: flex; flex-direction: column; }
+    .service-item {
+      border-top: 1px solid var(--line);
+      padding: 40px 0;
+      display: grid;
+      grid-template-columns: 60px 1fr auto;
+      align-items: start;
+      gap: 32px;
+      transition: padding-left 0.4s;
+      cursor: none;
+    }
+    .service-item:hover { padding-left: 12px; }
+    .service-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .service-desc {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 420px;
+    }
+    .service-arrow {
+      font-size: 22px;
+      color: var(--muted);
+      margin-top: 6px;
+      transition: transform 0.3s, color 0.3s;
+    }
+    .service-item:hover .service-arrow {
+      transform: translate(6px, -6px);
+      color: var(--accent);
+    }
+
+    /* WORK */
+    .work {
+      padding: 0 60px 140px;
+    }
+    .work-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 60px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 5vw, 72px);
+      font-weight: 300;
+      line-height: 1;
+    }
+    .section-title em { font-style: italic; color: var(--accent); }
+    .work-link {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px;
+      transition: opacity 0.3s;
+    }
+    .work-link:hover { opacity: 0.5; }
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 2px;
+    }
+    .work-card {
+      position: relative;
+      overflow: hidden;
+      background: #ddd6ca;
+      aspect-ratio: 4/3;
+      cursor: none;
+    }
+    .work-card:first-child {
+      grid-row: span 2;
+      aspect-ratio: auto;
+    }
+    .work-card-bg {
+      width: 100%; height: 100%;
+      transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .work-card:hover .work-card-bg { transform: scale(1.04); }
+    .card-bg-1 { background: linear-gradient(135deg, #c9bfb2, #a89580); }
+    .card-bg-2 { background: linear-gradient(135deg, #b8c4c8, #8fa8b0); }
+    .card-bg-3 { background: linear-gradient(135deg, #c4c0b8, #9e9888); }
+    .card-bg-4 { background: linear-gradient(135deg, #c8c0b4, #b0a090); }
+    .work-card-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 32px;
+      background: linear-gradient(to top, rgba(15,15,15,0.5), transparent);
+      color: white;
+      transform: translateY(8px);
+      transition: transform 0.4s;
+    }
+    .work-card:hover .work-card-info { transform: translateY(0); }
+    .card-category {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      margin-bottom: 6px;
+    }
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 300;
+    }
+    .card-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-placeholder svg { opacity: 0.2; }
+
+    /* ABOUT STRIP */
+    .about-strip {
+      border-top: 1px solid var(--line);
+      padding: 100px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-text h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 4vw, 58px);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 32px;
+    }
+    .about-text h2 em { font-style: italic; color: var(--accent); }
+    .about-text p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px 32px;
+    }
+    .about-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 64px;
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .about-stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* CTA SECTION */
+    .cta-section {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 120px 60px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 60px;
+    }
+    .cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(48px, 6vw, 88px);
+      font-weight: 300;
+      line-height: 0.95;
+    }
+    .cta-title em { font-style: italic; color: var(--warm); }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--paper);
+      text-decoration: none;
+      border: 1px solid rgba(245,243,239,0.3);
+      padding: 20px 40px;
+      transition: background 0.4s, color 0.4s, border-color 0.4s;
+      white-space: nowrap;
+    }
+    .cta-btn:hover {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--paper);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    .footer-links { display: flex; gap: 32px; }
+    .footer-links a {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--ink); }
+    .footer-copy {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @keyframes scanLine {
+      0% { left: -100%; }
+      100% { left: 200%; }
+    }
+
+    /* REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      nav { padding: 24px 28px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 120px 28px 80px; }
+      .services { grid-template-columns: 1fr; padding: 80px 28px; gap: 40px; }
+      .work { padding: 0 28px 100px; }
+      .work-grid { grid-template-columns: 1fr; }
+      .work-card:first-child { grid-row: span 1; aspect-ratio: 4/3; }
+      .about-strip { grid-template-columns: 1fr; padding: 80px 28px; }
+      .cta-section { grid-template-columns: 1fr; padding: 80px 28px; }
+      footer { flex-direction: column; gap: 28px; padding: 40px 28px; text-align: center; }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Forma</a>
+    <ul class="nav-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#trabajo">Trabajo</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+    </ul>
+    <a href="#contacto" class="nav-cta">Empecemos</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Agencia de Diseño & Estrategia — Madrid</p>
+      <h1 class="hero-title">
+        Diseño que<br>
+        <em>transforma</em><br>
+        negocios
+      </h1>
+      <p class="hero-desc">
+        Creamos identidades, experiencias digitales y estrategias de marca que convierten el propósito en resultados medibles.
+      </p>
+      <div class="hero-scroll">
+        <div class="scroll-line"></div>
+        <span>Descubrir</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-visual">
+        <div class="hero-visual-text">F</div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Años de experiencia</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <div class="marquee-item">Branding <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Diseño Web <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Estrategia Digital <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Identidad Visual <span class="marquee-dot"></span></div>
+      <div class="marquee-item">UX / UI <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Comunicación <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Motion Design <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Branding <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Diseño Web <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Estrategia Digital <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Identidad Visual <span class="marquee-dot"></span></div>
+      <div class="marquee-item">UX / UI <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Comunicación <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Motion Design <span class="marquee-dot"></span></div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="servicios">
+    <p class="section-label reveal">Nuestros<br>Servicios</p>
+    <div class="services-grid">
+      <div class="service-item reveal">
+        <span class="service-num">01</span>
+        <div>
+          <h3 class="service-name">Branding & Identidad</h3>
+          <p class="service-desc">Construimos marcas con carácter propio — desde el naming hasta el sistema visual completo que define cómo el mundo te percibe.</p>
+        </div>
+        <span class="service-arrow">↗</span>
+      </div>
+      <div class="service-item reveal">
+        <span class="service-num">02</span>
+        <div>
+          <h3 class="service-name">Diseño Web & Digital</h3>
+          <p class="service-desc">Sitios web que equilibran belleza y rendimiento. Cada píxel tiene un propósito; cada interacción, una intención.</p>
+        </div>
+        <span class="service-arrow">↗</span>
+      </div>
+      <div class="service-item reveal">
+        <span class="service-num">03</span>
+        <div>
+          <h3 class="service-name">Estrategia de Marca</h3>
+          <p class="service-desc">Antes del diseño, el pensamiento. Definimos posicionamiento, propósito y narrativa para que tu marca conecte de verdad.</p>
+        </div>
+        <span class="service-arrow">↗</span>
+      </div>
+      <div class="service-item reveal">
+        <span class="service-num">04</span>
+        <div>
+          <h3 class="service-name">Comunicación & Contenido</h3>
+          <p class="service-desc">Palabras, imágenes y movimiento que cuentan historias. Creamos el ecosistema creativo que da vida a tu marca cada día.</p>
+        </div>
+        <span class="service-arrow">↗</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="work" id="trabajo">
+    <div class="work-header reveal">
+      <h2 class="section-title">Trabajo <em>selecto</em></h2>
+      <a href="#" class="work-link">Ver todo →</a>
+    </div>
+    <div class="work-grid">
+      <div class="work-card reveal">
+        <div class="work-card-bg card-bg-1">
+          <div class="card-placeholder">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="8" width="48" height="48" rx="2" stroke="white" stroke-width="1.5"/>
+              <path d="M8 24h48M24 8v48" stroke="white" stroke-width="1.5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="work-card-info">
+          <p class="card-category">Branding & Web</p>
+          <h3 class="card-title">Aurelia Fine Jewelry</h3>
+        </div>
+      </div>
+      <div class="work-card reveal">
+        <div class="work-card-bg card-bg-2">
+          <div class="card-placeholder">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="24" cy="24" r="16" stroke="white" stroke-width="1.5"/>
+              <circle cx="24" cy="24" r="6" stroke="white" stroke-width="1.5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="work-card-info">
+          <p class="card-category">Identidad Visual</p>
+          <h3 class="card-title">Nordén Architecture</h3>
+        </div>
+      </div>
+      <div class="work-card reveal">
+        <div class="work-card-bg card-bg-3">
+          <div class="card-placeholder">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 40L24 8L40 40H8Z" stroke="white" stroke-width="1.5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="work-card-info">
+          <p class="card-category">Estrategia & Contenido</p>
+          <h3 class="card-title">Olivo Gastrobar</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-strip" id="nosotros">
+    <div class="about-text reveal">
+      <h2>Diseño con<br><em>intención,</em><br>resultados con impacto</h2>
+      <p>Somos un equipo pequeño y comprometido que trabaja con marcas que tienen algo importante que decir. No hacemos proyectos genéricos; hacemos trabajo que importa.</p>
+      <p>Cada cliente es único. Cada solución, irrepetible.</p>
+    </div>
+    <div class="about-stats reveal">
+      <div>
+        <div class="about-stat-num">148</div>
+        <div class="about-stat-label">Proyectos entregados</div>
+      </div>
+      <div>
+        <div class="about-stat-num">96%</div>
+        <div class="about-stat-label">Clientes recurrentes</div>
+      </div>
+      <div>
+        <div class="about-stat-num">18</div>
+        <div class="about-stat-label">Premios de diseño</div>
+      </div>
+      <div>
+        <div class="about-stat-num">12</div>
+        <div class="about-stat-label">Años de trayectoria</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contacto">
+    <h2 class="cta-title reveal">
+      ¿Listo para<br>construir algo<br><em>extraordinario?</em>
+    </h2>
+    <a href="mailto:hola@forma.es" class="cta-btn reveal">
+      Contactar
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Forma</div>
+    <div class="footer-links">
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Behance</a>
+      <a href="#">Contacto</a>
+    </div>
+    <p class="footer-copy">© 2025 Forma. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+    });
+
+    function animateCursor() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          e.target.style.transitionDelay = (i % 4 * 0.1) + 's';
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
